@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le site de Pascal Delfosse - Artiste Contemporain</title>
+
+  <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+  <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      cursor: none;
+      background-image: url('5.jpg');  /* image de fond */
+      background-size: cover;          /* plein écran responsive */
+      background-position: center;     /* centrée */
+      background-repeat: no-repeat;    /* pas de répétition */
+      background-color: black;         /* couleur de secours */
+    }
+
+    /* Vidéo plein écran */
+    #video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      opacity: 0;
+      transition: opacity 3s ease-in-out;
+      z-index: 0;
+    }
+
+    /* Musique cachée */
+    audio { display: none; }
+
+    /* Message poétique */
+    #message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-family: "Georgia", serif;
+      font-size: 1.6em;
+      text-align: center;
+      line-height: 1.6;
+      opacity: 0.9;
+      text-shadow:
+        0 0 15px rgba(255, 255, 210, 0.9),
+        0 0 30px rgba(255, 240, 180, 0.6),
+        0 0 60px rgba(255, 220, 160, 0.4),
+        0 0 90px rgba(255, 200, 120, 0.3);
+      animation: halo 4s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes disparition { from {opacity: 0.9;} to {opacity: 0;} }
+    @keyframes halo {
+      0% { text-shadow: 0 0 10px rgba(255,255,210,0.6); transform: translate(-50%,-50%) scale(1);}
+      100% { text-shadow: 0 0 40px rgba(255,255,230,1); transform: translate(-50%,-50%) scale(1.02);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu social -->
+  <nav class="social-menu">
+    <ul>
+      <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+      <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+      <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+      <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+      
+      <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+    </ul>
+  </nav>
+
+<!-- Vidéo YouTube intégrée -->
+  <iframe id="video"
+    src="https://www.youtube.com/embed/0O93LLz_Gi8?autoplay=1&mute=1&controls=0&loop=1&playlist=0O93LLz_Gi8&modestbranding=1&showinfo=0"
+    allowfullscreen
+    allow="autoplay">
+  </iframe>
+
+  <!-- Musique locale -->
+  <audio id="musique"></audio>
+
+  <!-- Message poétique -->
+  <div id="message">
+    <p>✨ Entrez dans <strong>Les Toiles de Pascal</strong> ✨</p>
+    <p>Un voyage infini de DIX heures,<br>
+       où les paysages se fondent et renaissent,<br>
+       sous la respiration du temps et la lumière du rêve.</p>
+    <p><em>Cliquez ou touchez pour commencer le voyage.</em></p>
+  </div>
+
+  <!-- API YouTube -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('video', {
+        videoId: 'FGIUYmCNnYs',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: 'FGIUYmCNnYs',
+          mute: 1,
+          modestbranding: 1,
+          rel: 0
+        },
+        events: {
+          'onReady': () => console.log("🎥 YouTube prêt")
+        }
+      });
+    }
+
+    // Playlist musicale locale
+    const playlist = [
+      "Piano_Artiste_mp3/04_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/03_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/01_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/02_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/03_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/04_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/06_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/07_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/08_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/09_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/10_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/11_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/12_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/13_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/15_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/16_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/17_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/18_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/19_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/20_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/21_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/22_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/23_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/24_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/25_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/26_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/27_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/28_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/29_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/14_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/30_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/31_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/32_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/33_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/34_Piano_Les_Toiles_De_Pascal.mp3",
+      "Piano_Artiste_mp3/35_Piano_Les_Toiles_De_Pascal.mp3",
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("musique");
+      const message = document.getElementById("message");
+      const video = document.getElementById("video");
+      let index = 0;
+
+      function jouerSuivant() {
+        if (index >= playlist.length) index = 0;
+        audio.src = playlist[index];
+        audio.load();
+        audio.play()
+          .then(() => console.log("🎵 Lecture : " + playlist[index]))
+          .catch(err => console.log("❌ Erreur audio : " + err));
+        index++;
+      }
+
+      audio.addEventListener("ended", jouerSuivant);
+
+      function lancerExperience() {
+        message.style.animation = "disparition 3s ease-in-out forwards";
+        setTimeout(() => video.style.opacity = "1", 1000);
+
+        if (player && player.playVideo) player.playVideo();
+        jouerSuivant();
+
+        if (document.documentElement.requestFullscreen)
+          document.documentElement.requestFullscreen();
+
+        document.removeEventListener("click", lancerExperience);
+        document.removeEventListener("keydown", lancerExperience);
+      }
+
+      document.addEventListener("click", lancerExperience);
+      document.addEventListener("keydown", lancerExperience);
+    });
+  </script>
+
+</body>
+</html>
